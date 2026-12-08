@@ -65,4 +65,15 @@ export default [
       ...js.configs.recommended.rules,
     },
   },
+  {
+    files: ['*.config.cjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'commonjs',
+      globals: globals.node,
+    },
+    rules: {
+      ...js.configs.recommended.rules,
+    },
+  },
 ];
