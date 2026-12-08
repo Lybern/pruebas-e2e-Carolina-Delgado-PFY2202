@@ -66,18 +66,14 @@ export default function Destinos() {
   // Referencia al AbortController vigente para cancelar peticiones anteriores superpuestas
   const abortControllerRef = useRef(null);
 
-  // Flujo único para carga inicial, actualización y simulación de errores HTTP
-  const cargarDestinos = useCallback((tipoError = '') => {
+  // Ejecuta la petición REST y actualiza el estado al resolverse la promesa
+  const ejecutarSolicitud = useCallback((tipoError = '') => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
 
     const controlador = new AbortController();
     abortControllerRef.current = controlador;
-
-    setCargando(true);
-    setError('');
-    setCodigoError(null);
 
     solicitarDestinosRest(tipoError, controlador.signal)
       .then((datos) => {
@@ -97,16 +93,27 @@ export default function Destinos() {
       });
   }, []);
 
+  // Flujo para recargas manuales y simulación de errores HTTP
+  const cargarDestinos = useCallback(
+    (tipoError = '') => {
+      setCargando(true);
+      setError('');
+      setCodigoError(null);
+      ejecutarSolicitud(tipoError);
+    },
+    [ejecutarSolicitud]
+  );
+
   // Ejecuta la carga inicial al montar la vista y aborta si el usuario cambia de página
   useEffect(() => {
-    cargarDestinos();
+    ejecutarSolicitud();
 
     return () => {
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }
     };
-  }, [cargarDestinos]);
+  }, [ejecutarSolicitud]);
 
   // Evita consultas o actualizaciones redundantes si se vuelve a pulsar el mismo país activo
   const manejarSeleccionPais = useCallback(

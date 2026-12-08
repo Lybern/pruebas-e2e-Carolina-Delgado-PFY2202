@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 describe('Agencia de Viajes Global - Pruebas E2E', () => {
   it('navega desde la portada hacia el catálogo de destinos cargados por REST', () => {
     cy.visit('/');

@@ -13,16 +13,22 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node -e \"import('node:fs').then(fs => fs.copyFileSync('dist/index.html', 'dist/404.html'))\"",
+    "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist",
     "test:e2e": "cypress run",
     "test:e2e:open": "cypress open"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.0",
     "cypress": "^16.5.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
     "gh-pages": "^6.3.0",
+    "globals": "^17.15.0",
     "msw": "^2.15.0",
     "postcss": "^8.5.33",
     "tailwindcss": "^3.4.19",
