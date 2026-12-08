@@ -23,6 +23,7 @@ export default function BarraBusqueda({
           value={busqueda}
           onChange={(e) => onCambioBusqueda(e.target.value)}
           ariaLabel="Buscar destinos por texto"
+          data-cy="input-busqueda"
         />
         {busqueda && (
           <button
@@ -30,6 +31,7 @@ export default function BarraBusqueda({
             onClick={() => onCambioBusqueda('')}
             className="absolute right-3 text-slate-400 hover:text-slate-600 text-xs font-bold cursor-pointer px-2 py-1"
             aria-label="Limpiar campo de búsqueda"
+            data-cy="btn-limpiar-busqueda"
           >
             Limpiar
           </button>
@@ -46,6 +48,7 @@ export default function BarraBusqueda({
             <Boton
               variant={paisSeleccionado === 'Todos' ? 'chipActive' : 'chip'}
               onClick={() => onSeleccionarPais('Todos')}
+              data-cy="filtro-pais-Todos"
             >
               Todos
             </Boton>
@@ -54,6 +57,7 @@ export default function BarraBusqueda({
                 key={pais}
                 variant={paisSeleccionado === pais ? 'chipActive' : 'chip'}
                 onClick={() => onSeleccionarPais(pais)}
+                data-cy={`filtro-pais-${pais}`}
               >
                 {pais}
               </Boton>
@@ -62,7 +66,10 @@ export default function BarraBusqueda({
         )}
 
         {totalResultados !== null && (
-          <span className="text-xs font-semibold text-slate-500">
+          <span
+            className="text-xs font-semibold text-slate-500"
+            data-cy="contador-resultados"
+          >
             Mostrando {totalResultados}{' '}
             {totalResultados === 1 ? 'destino' : 'destinos'}
           </span>

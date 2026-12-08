@@ -18,7 +18,10 @@ export default function TarjetaDestino({ destino, modoDebug = false }) {
     : [];
 
   return (
-    <article className="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between overflow-hidden">
+    <article
+      className="group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between overflow-hidden"
+      data-cy="destino-card"
+    >
       <div>
         {/* Cabecera visual con imagen del destino e insignias flotantes */}
         <div className="relative h-44 bg-slate-900 overflow-hidden">
@@ -46,7 +49,10 @@ export default function TarjetaDestino({ destino, modoDebug = false }) {
           </div>
 
           <div className="absolute bottom-3 left-4 right-4 text-white">
-            <h2 className="text-xl font-extrabold m-0 drop-shadow-sm">
+            <h2
+              className="text-xl font-extrabold m-0 drop-shadow-sm"
+              data-cy="destino-nombre"
+            >
               {destino.nombre}
             </h2>
             {destino.temporada && (
@@ -87,6 +93,7 @@ export default function TarjetaDestino({ destino, modoDebug = false }) {
       <div className="p-5 pt-3">
         <Link
           to={rutaDetalle}
+          data-cy="ver-detalle-destino"
           className="w-full inline-flex items-center justify-center font-bold rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white border border-blue-200 hover:border-blue-600 px-4 py-2.5 text-sm transition-all duration-200 text-center no-underline"
         >
           Ver vuelos y hoteles

@@ -6,7 +6,10 @@ import { Link } from 'react-router';
 // ---------------------------------------------------------------------------
 export default function PaginaNoEncontrada() {
   return (
-    <section className="bg-white p-12 rounded-2xl border border-slate-200 text-center shadow-sm">
+    <section
+      className="bg-white p-12 rounded-2xl border border-slate-200 text-center shadow-sm"
+      data-cy="pagina-404"
+    >
       <span className="text-6xl font-black text-blue-600 block mb-3">
         404
       </span>

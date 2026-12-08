@@ -73,6 +73,7 @@ export default function DetalleDestino() {
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
             to={rutaCatalogo}
+            data-cy="btn-volver-destinos"
             className="inline-flex items-center justify-center font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3.5 py-2 text-xs sm:text-sm transition-all duration-200 no-underline"
           >
             Volver a destinos
@@ -83,6 +84,7 @@ export default function DetalleDestino() {
               variant="secondary"
               onClick={() => refetch()}
               disabled={loading}
+              data-cy="btn-actualizar-detalle"
             >
               Actualizar disponibilidad
             </Boton>
@@ -94,6 +96,7 @@ export default function DetalleDestino() {
               <Boton
                 variant="simulationActive"
                 onClick={limpiarSimulacionError}
+                data-cy="btn-restaurar-gql"
               >
                 Restaurar consulta
               </Boton>
@@ -101,6 +104,7 @@ export default function DetalleDestino() {
               <Boton
                 variant="simulation"
                 onClick={activarSimulacionError}
+                data-cy="btn-simular-error-gql"
               >
                 Simular error
               </Boton>
@@ -129,6 +133,7 @@ export default function DetalleDestino() {
         <div
           className="p-6 bg-amber-50 border border-amber-200 rounded-2xl text-amber-900 text-sm shadow-sm"
           role="alert"
+          data-cy="destino-no-encontrado"
         >
           <h2 className="text-base font-bold m-0 mb-1">
             Destino "{id}" no registrado en el catálogo
@@ -169,7 +174,10 @@ export default function DetalleDestino() {
                     </span>
                   )}
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black m-0">
+                <h2
+                  className="text-2xl sm:text-3xl font-black m-0"
+                  data-cy="detalle-destino-nombre"
+                >
                   {destino.nombre}
                 </h2>
               </div>

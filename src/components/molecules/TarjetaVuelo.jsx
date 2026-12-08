@@ -12,7 +12,10 @@ export default function TarjetaVuelo({ vuelo }) {
     vuelo.disponibilidad.toLowerCase().includes('últimos');
 
   return (
-    <article className="bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-blue-600 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3">
+    <article
+      className="bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-blue-600 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3"
+      data-cy="vuelo-card"
+    >
       <div>
         <div className="flex items-start justify-between gap-2 mb-2">
           <div>

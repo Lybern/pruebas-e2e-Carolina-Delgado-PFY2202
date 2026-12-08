@@ -84,6 +84,7 @@ export default function App() {
               <NavLink
                 to={rutaInicio}
                 end
+                data-cy="nav-inicio"
                 className={({ isActive }) =>
                   `flex items-center justify-center md:justify-start gap-3 px-4 py-3 rounded-xl text-base font-bold transition-all duration-200 no-underline border-2 ${
                     isActive
@@ -120,6 +121,7 @@ export default function App() {
             <li className="flex-1 md:flex-initial">
               <NavLink
                 to={rutaDestinos}
+                data-cy="nav-destinos"
                 className={({ isActive }) =>
                   `flex items-center justify-center md:justify-start gap-3 px-4 py-3 rounded-xl text-base font-bold transition-all duration-200 no-underline border-2 ${
                     isActive

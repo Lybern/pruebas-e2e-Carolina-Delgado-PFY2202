@@ -163,6 +163,7 @@ export default function Destinos() {
             onClick={() => cargarDestinos()}
             disabled={cargando}
             variant="secondary"
+            data-cy="btn-actualizar-catalogo"
           >
             Actualizar catálogo
           </Boton>
@@ -173,6 +174,7 @@ export default function Destinos() {
                 onClick={() => cargarDestinos('404')}
                 disabled={cargando}
                 variant="simulation"
+                data-cy="btn-simular-404"
               >
                 Simular 404
               </Boton>
@@ -181,6 +183,7 @@ export default function Destinos() {
                 onClick={() => cargarDestinos('500')}
                 disabled={cargando}
                 variant="simulation"
+                data-cy="btn-simular-500"
               >
                 Simular 500
               </Boton>
@@ -236,12 +239,16 @@ export default function Destinos() {
               ))}
             </div>
           ) : (
-            <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center shadow-sm">
+            <div
+              className="bg-white p-8 rounded-2xl border border-slate-200 text-center shadow-sm"
+              data-cy="sin-resultados"
+            >
               <p className="text-slate-600 font-medium mb-3">
                 No se encontraron destinos que coincidan con "{busqueda}" en la categoría seleccionada.
               </p>
               <Boton
                 variant="secondary"
+                data-cy="btn-limpiar-filtros"
                 onClick={() => {
                   setBusqueda('');
                   setPaisSeleccionado('Todos');

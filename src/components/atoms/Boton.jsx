@@ -11,6 +11,7 @@ export default function Boton({
   disabled = false,
   className = '',
   ariaLabel,
+  ...props
 }) {
   const baseClasses =
     'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2';
@@ -44,6 +45,7 @@ export default function Boton({
       disabled={disabled}
       aria-label={ariaLabel}
       className={`${baseClasses} ${selectedVariant} ${disabledClasses} ${className}`}
+      {...props}
     >
       {children}
     </button>

@@ -25,6 +25,7 @@ export default function AlertaError({
           : 'bg-red-50 border-red-200 text-red-900'
       }`}
       role="alert"
+      data-cy="alerta-error"
     >
       <div className="flex flex-col gap-2">
         <p className="font-bold m-0">
@@ -40,6 +41,7 @@ export default function AlertaError({
               variant="danger"
               onClick={onReintentar}
               disabled={disabledReintento}
+              data-cy="btn-reintentar"
             >
               Reintentar consulta
             </Boton>
@@ -50,6 +52,7 @@ export default function AlertaError({
               variant="secondary"
               onClick={onRestablecer}
               disabled={disabledReintento}
+              data-cy="btn-restablecer"
             >
               Volver al listado general
             </Boton>

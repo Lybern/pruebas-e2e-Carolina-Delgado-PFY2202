@@ -71,6 +71,7 @@ export default function Inicio() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to={rutaDestinos}
+              data-cy="btn-explorar-catalogo"
               className="inline-flex items-center justify-center font-bold rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 px-6 py-3 text-sm sm:text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 no-underline"
             >
               Explorar Catálogo de Destinos
@@ -112,6 +113,7 @@ export default function Inicio() {
         {serviciosDestacados.map((servicio, index) => (
           <article
             key={servicio.etiqueta}
+            data-cy="tarjeta-servicio"
             className={`group bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 overflow-hidden flex flex-col ${
               index === 2 ? 'md:col-span-2 lg:col-span-1' : ''
             }`}
