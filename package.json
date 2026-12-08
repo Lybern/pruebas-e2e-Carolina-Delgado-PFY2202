@@ -1,5 +1,5 @@
 {
-  "name": "viajes-carolina-delgado-pfy2202",
+  "name": "pruebas-e2e-carolina-delgado-pfy2202",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -14,11 +14,14 @@
     "dev": "vite",
     "build": "vite build && node -e \"import('node:fs').then(fs => fs.copyFileSync('dist/index.html', 'dist/404.html'))\"",
     "preview": "vite preview",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist",
+    "test:e2e": "cypress run",
+    "test:e2e:open": "cypress open"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",
     "autoprefixer": "^10.7.0",
+    "cypress": "^16.5.0",
     "gh-pages": "^6.3.0",
     "msw": "^2.15.0",
     "postcss": "^8.5.33",
