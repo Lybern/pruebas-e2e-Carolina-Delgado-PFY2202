@@ -1,9 +1,8 @@
 # Agencia de Viajes Global
 
-Aplicación web desarrollada con **React 19**, **Vite** y **Tailwind CSS**, diseñada bajo una arquitectura desacoplada que integra servicios simulados **REST** y **GraphQL** mediante **Mock Service Worker (MSW)**, enrutamiento declarativo con **React Router** (`react-router`) y gestión de consultas GraphQL con **Apollo Client v4**.
+Aplicación web desarrollada con **React 19**, **Vite** y **Tailwind CSS**, diseñada bajo una arquitectura desacoplada que integra servicios simulados **REST** y **GraphQL** mediante **Mock Service Worker (MSW)**, enrutamiento declarativo con **React Router** (`react-router`), gestión de consultas GraphQL con **Apollo Client v4**, pruebas unitarias e integración con **Jest + React Testing Library**, pruebas End-to-End (E2E) con **Cypress** y control estático de calidad con **ESLint**.
 
-* **Despliegue en producción (GitHub Pages):** [https://lybern.github.io/viajes-carolina-delgado-PFY2202/](https://lybern.github.io/viajes-carolina-delgado-PFY2202/)
-* **Repositorio:** [https://github.com/Lybern/viajes-carolina-delgado-PFY2202](https://github.com/Lybern/viajes-carolina-delgado-PFY2202)
+* **Repositorio:** [https://github.com/Lybern/pruebas-e2e-Carolina-Delgado-PFY2202](https://github.com/Lybern/pruebas-e2e-Carolina-Delgado-PFY2202)
 
 ---
 
@@ -15,8 +14,11 @@ Aplicación web desarrollada con **React 19**, **Vite** y **Tailwind CSS**, dise
 | **Librería UI** | React | `^19.3.1` | Renderizado declarativo basado en componentes modulares |
 | **Enrutamiento** | React Router (`react-router`) | `^7.18.6` | Navegación SPA unificada con soporte de `basename` dinámico |
 | **Cliente GraphQL** | Apollo Client (`@apollo/client`) | `^4.3.8` | Gestión de consultas GraphQL, `HttpLink` y caché en memoria (`InMemoryCache`) |
-| **Mocking de APIs** | Mock Service Worker (MSW) | `^2.15.0` | Intercepción de peticiones REST y GraphQL vía Service Worker en navegador |
+| **Mocking de APIs** | Mock Service Worker (MSW) | `^2.15.0` | Intercepción de peticiones REST y GraphQL en navegador (`setupWorker`) y Node (`setupServer`) |
 | **Estilos y Diseño** | Tailwind CSS | `^3.4.19` | Sistema de utilidades CSS con diseño responsivo en 3 cortes |
+| **Pruebas Unitarias** | Jest + React Testing Library | `^29.7.0` / `^16` | Pruebas unitarias y de integración con cobertura de código |
+| **Pruebas E2E** | Cypress | `^16.5.0` | Automatización de flujos completos de usuario en navegador |
+| **Linting** | ESLint | `^10.16.0` | Análisis estático de código y buenas prácticas de React Hooks |
 | **Despliegue** | GitHub Pages (`gh-pages`) | `^6.3.0` | Publicación estática con respaldo `404.html` para rutas SPA |
 
 ---
@@ -42,7 +44,12 @@ Siguiendo el procedimiento de migración de la asignatura, el proyecto fue migra
 El código fuente está organizado aplicando principios de **Atomic Design**, separando los componentes de presentación visual (átomos y moléculas) de las páginas y de la capa de comunicación con servicios:
 
 ```text
-viajes-carolina-delgado-pfy2202/
+pruebas-e2e-Carolina-Delgado-PFY2202/
+├── cypress/
+│   ├── e2e/
+│   │   └── agencia-viajes.cy.js   # Suite de 5 pruebas End-to-End con Cypress
+│   ├── fixtures/                  # Datos estáticos de apoyo para Cypress
+│   └── support/                   # Configuración de comandos y arranque E2E
 ├── public/
 │   ├── favicon.ico                # Ícono de la aplicación
 │   └── mockServiceWorker.js       # Script del Service Worker para MSW
@@ -51,33 +58,46 @@ viajes-carolina-delgado-pfy2202/
 │   │   ├── atoms/                 # Átomos: elementos base de interfaz
 │   │   │   ├── Boton.jsx          # Botón parametrizable con variantes visuales
 │   │   │   ├── CampoTexto.jsx     # Campo de entrada de texto reutilizable
-│   │   │   └── Spinner.jsx        # Indicador vectorial animado de carga
+│   │   │   ├── Spinner.jsx        # Indicador vectorial animado de carga
+│   │   │   └── atoms.test.jsx     # Pruebas unitarias de los átomos
 │   │   └── molecules/             # Moléculas: unidades funcionales compuestas
 │   │       ├── AlertaError.jsx    # Alerta accesible (role="alert") diferenciada por código
 │   │       ├── BarraBusqueda.jsx  # Buscador de texto con chips de filtro por país
 │   │       ├── EstadoCarga.jsx    # Indicador accesible de espera (role="status")
 │   │       ├── TarjetaDestino.jsx # Ficha de destino turístico obtenida vía REST
 │   │       ├── TarjetaHotel.jsx   # Ficha de alojamiento obtenida vía GraphQL
-│   │       └── TarjetaVuelo.jsx   # Ficha de itinerario aéreo obtenida vía GraphQL
+│   │       ├── TarjetaVuelo.jsx   # Ficha de itinerario aéreo obtenida vía GraphQL
+│   │       └── molecules.test.jsx # Pruebas unitarias de las moléculas
 │   ├── graphql/                   # Configuración y operaciones GraphQL
 │   │   ├── client.js              # Instancia de Apollo Client con HttpLink e InMemoryCache
 │   │   ├── endpoint.js            # Endpoints dinámicos con import.meta.env.BASE_URL
 │   │   └── operaciones.js         # Query ObtenerDetalleDestino parametrizada
 │   ├── mocks/                     # Simulación de backend con MSW
 │   │   ├── browser.js             # Configuración de setupWorker para navegador
-│   │   └── handlers.js            # Interceptores combinados para REST y GraphQL
+│   │   ├── handlers.js            # Interceptores combinados para REST y GraphQL
+│   │   └── server.js              # Configuración de setupServer para pruebas en Node
 │   ├── pages/                     # Vistas / Páginas asociadas a rutas
 │   │   ├── Destinos.jsx           # Catálogo REST con AbortController y filtros con useMemo
+│   │   ├── Destinos.test.jsx      # Pruebas de integración REST de Destinos con MSW
 │   │   ├── DetalleDestino.jsx     # Vista detallada GraphQL de vuelos y hoteles por destino
+│   │   ├── DetalleDestino.test.jsx# Pruebas de integración GraphQL con Apollo y MSW
 │   │   ├── Inicio.jsx             # Portada de bienvenida
+│   │   ├── Inicio.test.jsx        # Pruebas unitarias de Inicio y PaginaNoEncontrada
 │   │   └── PaginaNoEncontrada.jsx # Vista 404 para rutas no registradas
+│   ├── test/
+│   │   └── setup.js               # Arranque global de jest-dom y ciclo de vida de MSW
 │   ├── App.jsx                    # Layout general y definición de rutas con react-router
+│   ├── App.test.jsx               # Pruebas de integración de rutas y flujos completos
 │   ├── index.css                  # Hoja de estilos global e importación de utilidades
 │   ├── main.jsx                   # Punto de entrada, arranque de MSW, ApolloProvider y BrowserRouter
 │   └── tailwind.css               # Reglas y utilidades compiladas de Tailwind CSS
 ├── .env.example                   # Variables de entorno de ejemplo (VITE_MSW_ENABLED)
+├── babel.config.cjs               # Configuración de Babel para JSX y transform de import.meta.env
+├── cypress.config.js              # Configuración E2E de Cypress (baseUrl y specPattern)
+├── eslint.config.js               # Reglas de linting para src/, tests y Cypress
 ├── index.html                     # Documento HTML raíz de Vite
-├── package.json                   # Dependencias y scripts de desarrollo, build y deploy
+├── jest.config.cjs                # Configuración de Jest, jest-fixed-jsdom y cobertura
+├── package.json                   # Dependencias y scripts de desarrollo, testing, lint y build
 ├── postcss.config.js              # Configuración de PostCSS
 ├── tailwind.config.js             # Configuración de Tailwind CSS y cortes responsivos
 └── vite.config.mjs                # Configuración de Vite
@@ -143,6 +163,45 @@ viajes-carolina-delgado-pfy2202/
 
 ---
 
+## Pruebas Automatizadas y Calidad de Código
+
+### 1. Pruebas Unitarias e Integración (Jest + React Testing Library + MSW)
+Se configuró **Jest** con `jest-fixed-jsdom`, **React Testing Library** (`@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`) y **MSW** (`setupServer` en `src/mocks/server.js`) reutilizando los mismos handlers de REST y GraphQL del navegador.
+
+| Archivo de pruebas | Cobertura funcional |
+| :--- | :--- |
+| `src/components/atoms/atoms.test.jsx` | Variantes, estado `disabled`, eventos y accesibilidad de `Boton`, `CampoTexto` y `Spinner` |
+| `src/components/molecules/molecules.test.jsx` | Estados de carga, alertas 404 vs. 500, barra de búsqueda/filtros y tarjetas de destino, vuelo y hotel |
+| `src/pages/Inicio.test.jsx` | Portada, servicios destacados, propagación de `?debug=true` y vista `PaginaNoEncontrada` (404) |
+| `src/pages/Destinos.test.jsx` | Carga REST desde MSW, búsqueda por actividad, filtro por país, sin resultados, errores 404/500/red y catálogo vacío |
+| `src/pages/DetalleDestino.test.jsx` | Consulta GraphQL con Apollo Client + MSW, vuelos y hoteles, `refetch`, destino inexistente y simulación de errores |
+| `src/App.test.jsx` | Flujo integrado de navegación entre portada, catálogo REST, detalle GraphQL y ruta 404 |
+
+**Cobertura global alcanzada (`npm run test:coverage`):**
+
+| Métrica | Cobertura |
+| :--- | ---: |
+| Sentencias (`Stmts`) | 98,88 % |
+| Funciones (`Funcs`) | 100,00 % |
+| Líneas (`Lines`) | 98,85 % |
+| Ramas (`Branch`) | 89,34 % |
+
+### 2. Pruebas End-to-End (Cypress)
+Se implementaron **5 pruebas E2E** en `cypress/e2e/agencia-viajes.cy.js` apoyadas en selectores `data-cy` para garantizar estabilidad frente a cambios de estilos:
+
+| Flujo E2E | Comportamiento verificado |
+| :--- | :--- |
+| 1. Portada y catálogo REST | Carga de `/` y navegación hacia `/destinos` verificando los 5 destinos simulados por MSW |
+| 2. Búsqueda y filtro por país | Búsqueda por actividad (`Machu Picchu` → Cusco), filtro por chip (`Japón` → Tokio) y limpieza cuando no hay coincidencias |
+| 3. Detalle GraphQL | Acceso a `/destinos/Paris`, visualización de 2 vuelos y 2 hoteles, y retorno al catálogo |
+| 4. Manejo de errores y recuperación | Simulación de error `404` en REST y error en GraphQL con recuperación completa de datos |
+| 5. Destino y ruta inexistentes | Validación de `/destinos/Atlantida` y `/ruta-inexistente` (404) con retorno al inicio |
+
+### 3. Linting (ESLint)
+Se configuró `eslint.config.js` con reglas recomendadas de JavaScript, `eslint-plugin-react-hooks` y `eslint-plugin-react-refresh`, además de soporte de variables globales para Jest y Cypress (`npm run lint`).
+
+---
+
 ## Instalación y Ejecución
 
 ### Requisitos Previos
@@ -153,23 +212,32 @@ viajes-carolina-delgado-pfy2202/
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/Lybern/viajes-carolina-delgado-PFY2202.git
+git clone https://github.com/Lybern/pruebas-e2e-Carolina-Delgado-PFY2202.git
 
 # 2. Ingresar al directorio del proyecto
-cd viajes-carolina-delgado-PFY2202
+cd pruebas-e2e-Carolina-Delgado-PFY2202
 
 # 3. Instalar dependencias
 npm install
 
-# 4. Iniciar el entorno de desarrollo
+# 4. Iniciar el entorno de desarrollo (http://localhost:5173)
 npm run dev
 
-# 5. Generar compilación de producción en /dist (con copia a 404.html para rutas SPA)
+# 5. Ejecutar análisis estático de código (ESLint)
+npm run lint
+
+# 6. Ejecutar pruebas unitarias e integración (Jest + RTL + MSW)
+npm test
+
+# 7. Generar informe de cobertura en terminal y en coverage/index.html
+npm run test:coverage
+
+# 8. Ejecutar pruebas E2E con Cypress (con npm run dev activo en otra terminal)
+npm run test:e2e
+
+# 9. Abrir interfaz visual de Cypress
+npm run test:e2e:open
+
+# 10. Generar compilación de producción en /dist
 npm run build
-
-# 6. Revisar localmente la compilación de producción
-npm run preview
-
-# 7. Publicar en GitHub Pages
-npm run deploy
 ```
