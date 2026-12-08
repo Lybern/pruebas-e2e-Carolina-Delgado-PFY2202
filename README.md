@@ -47,7 +47,7 @@ El código fuente está organizado aplicando principios de **Atomic Design**, se
 pruebas-e2e-Carolina-Delgado-PFY2202/
 ├── cypress/
 │   ├── e2e/
-│   │   └── agencia-viajes.cy.js   # Suite de 5 pruebas End-to-End con Cypress
+│   │   └── agencia-viajes.cy.js   # Suite de 6 pruebas End-to-End con Cypress
 │   ├── fixtures/                  # Datos estáticos de apoyo para Cypress
 │   └── support/                   # Configuración de comandos y arranque E2E
 ├── public/
@@ -64,6 +64,7 @@ pruebas-e2e-Carolina-Delgado-PFY2202/
 │   │       ├── AlertaError.jsx    # Alerta accesible (role="alert") diferenciada por código
 │   │       ├── BarraBusqueda.jsx  # Buscador de texto con chips de filtro por país
 │   │       ├── EstadoCarga.jsx    # Indicador accesible de espera (role="status")
+│   │       ├── ResumenViaje.jsx   # Resumen interactivo del vuelo y hotel seleccionados
 │   │       ├── TarjetaDestino.jsx # Ficha de destino turístico obtenida vía REST
 │   │       ├── TarjetaHotel.jsx   # Ficha de alojamiento obtenida vía GraphQL
 │   │       ├── TarjetaVuelo.jsx   # Ficha de itinerario aéreo obtenida vía GraphQL
@@ -181,13 +182,13 @@ Se configuró **Jest** con `jest-fixed-jsdom`, **React Testing Library** (`@test
 
 | Métrica | Cobertura |
 | :--- | ---: |
-| Sentencias (`Stmts`) | 98,88 % |
+| Sentencias (`Stmts`) | 99,00 % |
 | Funciones (`Funcs`) | 100,00 % |
-| Líneas (`Lines`) | 98,85 % |
-| Ramas (`Branch`) | 89,34 % |
+| Líneas (`Lines`) | 98,95 % |
+| Ramas (`Branch`) | 90,72 % |
 
 ### 2. Pruebas End-to-End (Cypress)
-Se implementaron **5 pruebas E2E** en `cypress/e2e/agencia-viajes.cy.js` apoyadas en selectores `data-cy` para garantizar estabilidad frente a cambios de estilos:
+Se implementaron **6 pruebas E2E** en `cypress/e2e/agencia-viajes.cy.js` apoyadas en selectores `data-cy` para garantizar estabilidad frente a cambios de estilos:
 
 | Flujo E2E | Comportamiento verificado |
 | :--- | :--- |
@@ -196,6 +197,7 @@ Se implementaron **5 pruebas E2E** en `cypress/e2e/agencia-viajes.cy.js` apoyada
 | 3. Detalle GraphQL | Acceso a `/destinos/Paris`, visualización de 2 vuelos y 2 hoteles, y retorno al catálogo |
 | 4. Manejo de errores y recuperación | Simulación de error `404` en REST y error en GraphQL con recuperación completa de datos |
 | 5. Destino y ruta inexistentes | Validación de `/destinos/Atlantida` y `/ruta-inexistente` (404) con retorno al inicio |
+| 6. Selección de vuelo y hotel | Selección de vuelo y alojamiento en `/destinos/Paris`, construcción del resumen (`Itinerario completo`) y limpieza |
 
 ### 3. Linting (ESLint)
 Se configuró `eslint.config.js` con reglas recomendadas de JavaScript, `eslint-plugin-react-hooks` y `eslint-plugin-react-refresh`, además de soporte de variables globales para Jest y Cypress (`npm run lint`).

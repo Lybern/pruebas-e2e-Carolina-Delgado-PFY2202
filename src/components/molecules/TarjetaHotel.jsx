@@ -1,10 +1,16 @@
 import React from 'react';
+import Boton from '../atoms/Boton';
 
 // ---------------------------------------------------------------------------
 // Molécula: Tarjeta de presentación para un alojamiento individual (GraphQL).
-// Muestra categoría, nombre, ubicación, fechas, servicios, tarifa y cupos.
+// Muestra categoría, nombre, ubicación, fechas, servicios, tarifa, cupos
+// y acción opcional para incorporarlo al resumen del viaje.
 // ---------------------------------------------------------------------------
-export default function TarjetaHotel({ hotel }) {
+export default function TarjetaHotel({
+  hotel,
+  seleccionado = false,
+  onSeleccionar = null,
+}) {
   if (!hotel) return null;
 
   const pocasHabitaciones =
@@ -13,7 +19,11 @@ export default function TarjetaHotel({ hotel }) {
 
   return (
     <article
-      className="bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3"
+      className={`bg-white rounded-2xl p-5 border border-t-4 border-t-emerald-500 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 ${
+        seleccionado
+          ? 'border-emerald-500 ring-2 ring-emerald-500/30 bg-emerald-50/20'
+          : 'border-slate-200'
+      }`}
       data-cy="hotel-card"
     >
       <div>
@@ -58,13 +68,27 @@ export default function TarjetaHotel({ hotel }) {
         )}
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">
-          Tarifa de alojamiento
-        </span>
-        <span className="text-lg font-black text-slate-900">
-          {hotel.precio}
-        </span>
+      <div className="pt-3 border-t border-slate-100 flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-slate-500">
+            Tarifa de alojamiento
+          </span>
+          <span className="text-lg font-black text-slate-900">
+            {hotel.precio}
+          </span>
+        </div>
+
+        {onSeleccionar && (
+          <Boton
+            variant={seleccionado ? 'simulationActive' : 'primary'}
+            onClick={() => onSeleccionar(hotel)}
+            className="w-full"
+            aria-pressed={seleccionado}
+            data-cy="btn-seleccionar-hotel"
+          >
+            {seleccionado ? 'Hotel seleccionado' : 'Seleccionar hotel'}
+          </Boton>
+        )}
       </div>
     </article>
   );

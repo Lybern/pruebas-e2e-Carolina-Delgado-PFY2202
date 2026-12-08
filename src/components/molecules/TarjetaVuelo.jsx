@@ -1,10 +1,16 @@
 import React from 'react';
+import Boton from '../atoms/Boton';
 
 // ---------------------------------------------------------------------------
 // Molécula: Tarjeta de presentación para un vuelo individual (GraphQL).
-// Muestra aerolínea, código de vuelo, ruta, horario, fechas, precio y cupos.
+// Muestra aerolínea, código de vuelo, ruta, horario, fechas, precio, cupos
+// y acción opcional para incorporarlo al resumen del viaje.
 // ---------------------------------------------------------------------------
-export default function TarjetaVuelo({ vuelo }) {
+export default function TarjetaVuelo({
+  vuelo,
+  seleccionado = false,
+  onSeleccionar = null,
+}) {
   if (!vuelo) return null;
 
   const pocosAsientos =
@@ -13,7 +19,11 @@ export default function TarjetaVuelo({ vuelo }) {
 
   return (
     <article
-      className="bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-blue-600 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3"
+      className={`bg-white rounded-2xl p-5 border border-t-4 border-t-blue-600 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-3 ${
+        seleccionado
+          ? 'border-blue-500 ring-2 ring-blue-500/30 bg-blue-50/20'
+          : 'border-slate-200'
+      }`}
       data-cy="vuelo-card"
     >
       <div>
@@ -55,13 +65,27 @@ export default function TarjetaVuelo({ vuelo }) {
         </p>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-        <span className="text-xs font-medium text-slate-500">
-          Tarifa ida y vuelta
-        </span>
-        <span className="text-lg font-black text-slate-900">
-          {vuelo.precio}
-        </span>
+      <div className="pt-3 border-t border-slate-100 flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-medium text-slate-500">
+            Tarifa ida y vuelta
+          </span>
+          <span className="text-lg font-black text-slate-900">
+            {vuelo.precio}
+          </span>
+        </div>
+
+        {onSeleccionar && (
+          <Boton
+            variant={seleccionado ? 'simulationActive' : 'primary'}
+            onClick={() => onSeleccionar(vuelo)}
+            className="w-full"
+            aria-pressed={seleccionado}
+            data-cy="btn-seleccionar-vuelo"
+          >
+            {seleccionado ? 'Vuelo seleccionado' : 'Seleccionar vuelo'}
+          </Boton>
+        )}
       </div>
     </article>
   );

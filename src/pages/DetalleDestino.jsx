@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@apollo/client/react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { OBTENER_DETALLE_DESTINO } from '../graphql/operaciones';
@@ -7,6 +7,7 @@ import EstadoCarga from '../components/molecules/EstadoCarga';
 import AlertaError from '../components/molecules/AlertaError';
 import TarjetaVuelo from '../components/molecules/TarjetaVuelo';
 import TarjetaHotel from '../components/molecules/TarjetaHotel';
+import ResumenViaje from '../components/molecules/ResumenViaje';
 
 // ---------------------------------------------------------------------------
 // Página: Detalle de Viaje (GraphQL).
@@ -16,6 +17,8 @@ import TarjetaHotel from '../components/molecules/TarjetaHotel';
 export default function DetalleDestino() {
   const { id } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [vueloSeleccionadoId, setVueloSeleccionadoId] = useState(null);
+  const [hotelSeleccionadoId, setHotelSeleccionadoId] = useState(null);
   const simularError = searchParams.get('error') === 'graphql';
   const modoDebug = searchParams.get('debug') === 'true';
   const mostrarControlesPrueba =
@@ -30,6 +33,24 @@ export default function DetalleDestino() {
   const destino = data?.destino;
   const vuelos = destino?.vuelos || [];
   const hoteles = destino?.hoteles || [];
+
+  const vueloSeleccionado =
+    vuelos.find((v) => v.id === vueloSeleccionadoId) || null;
+  const hotelSeleccionado =
+    hoteles.find((h) => h.id === hotelSeleccionadoId) || null;
+
+  const manejarSeleccionVuelo = (vuelo) => {
+    setVueloSeleccionadoId((prev) => (prev === vuelo.id ? null : vuelo.id));
+  };
+
+  const manejarSeleccionHotel = (hotel) => {
+    setHotelSeleccionadoId((prev) => (prev === hotel.id ? null : hotel.id));
+  };
+
+  const limpiarResumen = () => {
+    setVueloSeleccionadoId(null);
+    setHotelSeleccionadoId(null);
+  };
 
   const listaActividades = destino?.actividades
     ? destino.actividades.split(',').map((a) => a.trim()).filter(Boolean)
@@ -208,6 +229,14 @@ export default function DetalleDestino() {
             </div>
           </div>
 
+          {/* Resumen dinámico del viaje cuando el usuario selecciona vuelo y/o hotel */}
+          <ResumenViaje
+            destinoNombre={destino.nombre}
+            vueloSeleccionado={vueloSeleccionado}
+            hotelSeleccionado={hotelSeleccionado}
+            onLimpiar={limpiarResumen}
+          />
+
           {/* Sección de vuelos */}
           <div>
             <div className="flex items-center justify-between mb-3">
@@ -222,7 +251,12 @@ export default function DetalleDestino() {
             {vuelos.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {vuelos.map((vuelo, index) => (
-                  <TarjetaVuelo key={vuelo.id || index} vuelo={vuelo} />
+                  <TarjetaVuelo
+                    key={vuelo.id || index}
+                    vuelo={vuelo}
+                    seleccionado={vuelo.id === vueloSeleccionadoId}
+                    onSeleccionar={manejarSeleccionVuelo}
+                  />
                 ))}
               </div>
             ) : (
@@ -246,7 +280,12 @@ export default function DetalleDestino() {
             {hoteles.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {hoteles.map((hotel, index) => (
-                  <TarjetaHotel key={hotel.id || index} hotel={hotel} />
+                  <TarjetaHotel
+                    key={hotel.id || index}
+                    hotel={hotel}
+                    seleccionado={hotel.id === hotelSeleccionadoId}
+                    onSeleccionar={manejarSeleccionHotel}
+                  />
                 ))}
               </div>
             ) : (

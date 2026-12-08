@@ -7,6 +7,7 @@ import BarraBusqueda from './BarraBusqueda';
 import TarjetaDestino from './TarjetaDestino';
 import TarjetaVuelo from './TarjetaVuelo';
 import TarjetaHotel from './TarjetaHotel';
+import ResumenViaje from './ResumenViaje';
 
 describe('Componentes moléculas', () => {
   describe('EstadoCarga', () => {
@@ -235,6 +236,100 @@ describe('Componentes moléculas', () => {
         />
       );
       expect(screen.getByText('Últimas 2 habitaciones')).toHaveClass('bg-amber-50');
+    });
+
+    test('permite seleccionar un vuelo y un hotel mediante sus botones interactivos', async () => {
+      const user = userEvent.setup();
+      const onSeleccionarVuelo = jest.fn();
+      const onSeleccionarHotel = jest.fn();
+
+      const { rerender } = render(
+        <TarjetaVuelo
+          vuelo={{
+            id: 'AF-401',
+            aerolinea: 'Air France',
+            fechas: '10 Dic - 20 Dic 2026',
+            precio: '$1.250 USD',
+            disponibilidad: '8 asientos disponibles',
+          }}
+          onSeleccionar={onSeleccionarVuelo}
+        />
+      );
+
+      await user.click(screen.getByRole('button', { name: 'Seleccionar vuelo' }));
+      expect(onSeleccionarVuelo).toHaveBeenCalledTimes(1);
+
+      rerender(
+        <TarjetaHotel
+          hotel={{
+            id: 'HT-PAR-1',
+            nombre: 'Hôtel Le Marais Opéra',
+            fechas: '10 Dic - 20 Dic 2026',
+            precio: '$180 USD / noche',
+            disponibilidad: '5 habitaciones disponibles',
+          }}
+          seleccionado
+          onSeleccionar={onSeleccionarHotel}
+        />
+      );
+
+      const botonHotel = screen.getByRole('button', { name: 'Hotel seleccionado' });
+      expect(botonHotel).toHaveAttribute('aria-pressed', 'true');
+      await user.click(botonHotel);
+      expect(onSeleccionarHotel).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('ResumenViaje', () => {
+    test('no renderiza nada sin selecciones y muestra estados parcial, completo y limpieza', async () => {
+      const user = userEvent.setup();
+      const onLimpiar = jest.fn();
+      const vuelo = {
+        id: 'AF-401',
+        aerolinea: 'Air France',
+        fechas: '10 Dic - 20 Dic 2026',
+        precio: '$1.250 USD',
+      };
+      const hotel = {
+        id: 'HT-PAR-1',
+        nombre: 'Hôtel Le Marais Opéra',
+        fechas: '10 Dic - 20 Dic 2026',
+        precio: '$180 USD / noche',
+      };
+
+      const { container, rerender } = render(<ResumenViaje destinoNombre="París" />);
+      expect(container).toBeEmptyDOMElement();
+
+      // Solo vuelo seleccionado
+      rerender(
+        <ResumenViaje destinoNombre="París" vueloSeleccionado={vuelo} onLimpiar={onLimpiar} />
+      );
+      expect(screen.getByText('Selección parcial')).toBeInTheDocument();
+      expect(screen.getByText('Air France (AF-401)')).toBeInTheDocument();
+      expect(screen.getByText('Aún no has seleccionado un hotel.')).toBeInTheDocument();
+
+      // Solo hotel seleccionado
+      rerender(
+        <ResumenViaje destinoNombre="París" hotelSeleccionado={hotel} onLimpiar={onLimpiar} />
+      );
+      expect(screen.getByText('Selección parcial')).toBeInTheDocument();
+      expect(screen.getByText('Aún no has seleccionado un vuelo.')).toBeInTheDocument();
+      expect(screen.getByText('Hôtel Le Marais Opéra')).toBeInTheDocument();
+
+      // Itinerario completo y botón limpiar
+      rerender(
+        <ResumenViaje
+          destinoNombre="París"
+          vueloSeleccionado={vuelo}
+          hotelSeleccionado={hotel}
+          onLimpiar={onLimpiar}
+        />
+      );
+      expect(screen.getByText('Itinerario completo')).toBeInTheDocument();
+      expect(screen.getByText('Resumen de tu viaje a París')).toBeInTheDocument();
+
+      await user.click(screen.getByRole('button', { name: 'Limpiar selección' }));
+      expect(onLimpiar).toHaveBeenCalledTimes(1);
     });
   });
 });

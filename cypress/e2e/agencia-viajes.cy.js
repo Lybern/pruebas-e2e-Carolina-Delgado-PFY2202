@@ -106,4 +106,32 @@ describe('Agencia de Viajes Global - Pruebas E2E', () => {
     cy.contains('a', 'Ir al Inicio').click();
     cy.location('pathname').should('eq', '/');
   });
+
+  it('permite seleccionar un vuelo y un hotel para construir y limpiar el resumen del viaje', () => {
+    cy.visit('/destinos/Paris');
+    cy.get('[data-cy="detalle-destino-nombre"]').should('have.text', 'París');
+
+    // Seleccionar el vuelo de Air France
+    cy.contains('[data-cy="vuelo-card"]', 'Air France').within(() => {
+      cy.get('[data-cy="btn-seleccionar-vuelo"]').click();
+      cy.get('[data-cy="btn-seleccionar-vuelo"]').should('have.text', 'Vuelo seleccionado');
+    });
+
+    cy.get('[data-cy="resumen-viaje"]').should('be.visible');
+    cy.get('[data-cy="estado-resumen"]').should('have.text', 'Selección parcial');
+    cy.get('[data-cy="resumen-vuelo"]').should('contain', 'Air France');
+
+    // Seleccionar el hotel Hôtel Le Marais Opéra
+    cy.contains('[data-cy="hotel-card"]', 'Hôtel Le Marais Opéra').within(() => {
+      cy.get('[data-cy="btn-seleccionar-hotel"]').click();
+      cy.get('[data-cy="btn-seleccionar-hotel"]').should('have.text', 'Hotel seleccionado');
+    });
+
+    cy.get('[data-cy="estado-resumen"]').should('have.text', 'Itinerario completo');
+    cy.get('[data-cy="resumen-hotel"]').should('contain', 'Hôtel Le Marais Opéra');
+
+    // Limpiar la selección del resumen
+    cy.get('[data-cy="btn-limpiar-resumen"]').click();
+    cy.get('[data-cy="resumen-viaje"]').should('not.exist');
+  });
 });

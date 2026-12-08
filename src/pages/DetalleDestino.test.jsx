@@ -42,6 +42,31 @@ describe('Página DetalleDestino (integración GraphQL con Apollo y MSW)', () =>
     expect(await screen.findByText('Air France')).toBeInTheDocument();
   });
 
+  test('permite seleccionar un vuelo y un hotel para construir y limpiar el resumen del viaje', async () => {
+    const user = userEvent.setup();
+    renderDetalleDestino('/destinos/Paris');
+
+    expect(await screen.findByRole('heading', { name: 'París' })).toBeInTheDocument();
+
+    const botonesVuelo = screen.getAllByRole('button', { name: 'Seleccionar vuelo' });
+    await user.click(botonesVuelo[0]);
+
+    expect(screen.getByText('Resumen de tu viaje a París')).toBeInTheDocument();
+    expect(screen.getByText('Selección parcial')).toBeInTheDocument();
+
+    const botonesHotel = screen.getAllByRole('button', { name: 'Seleccionar hotel' });
+    await user.click(botonesHotel[0]);
+
+    expect(screen.getByText('Itinerario completo')).toBeInTheDocument();
+
+    // Deseleccionar vuelo y volver a seleccionarlo
+    await user.click(screen.getByRole('button', { name: 'Vuelo seleccionado' }));
+    expect(screen.getByText('Selección parcial')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Limpiar selección' }));
+    expect(screen.queryByText('Resumen de tu viaje a París')).not.toBeInTheDocument();
+  });
+
   test('muestra aviso cuando el destino consultado no existe en el catálogo', async () => {
     renderDetalleDestino('/destinos/Atlantida');
 
