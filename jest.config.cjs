@@ -7,10 +7,10 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/src/test/setup.js'],
   testMatch: ['<rootDir>/src/**/*.test.{js,jsx}'],
   transform: {
-    '^.+\\.[jt]sx?$': 'babel-jest',
+    '^.+\\.m?[jt]sx?$': 'babel-jest',
   },
   transformIgnorePatterns: [
-    '/node_modules/(?!(msw|@mswjs|until-async|@apollo/client|@wry|ts-invariant|zen-observable-ts|optimism|react-router|cookie|graphql|rxjs)/)',
+    '/node_modules/(?!(msw|@mswjs|until-async|rettime|@open-draft|outvariant|headers-polyfill|strict-event-emitter|is-node-process|@apollo/client|@wry|ts-invariant|zen-observable-ts|optimism|react-router|cookie|graphql|rxjs)/)',
   ],
   collectCoverageFrom: [
     'src/**/*.{js,jsx}',
